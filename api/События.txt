@@ -1,0 +1,42 @@
+-- пример 1:
+-- через объявление функции. Не подходит для многофайловых проектов
+function onRunCommand(cmd, params)
+    print(cmd, params)
+end
+
+-- пример 2:
+-- через регистрацию события. Таким образом можно регистрировать в одном скрипте сколько угодно обработчиков для любого события
+registerHandler("onRunCommand", function(cmd, params)
+    print(cmd, params)
+end)
+
+-- пример 3:
+-- registerHandler принимает вторым аргументом функцию-обработчик события
+function disconnect_handler()
+    print("мы отключились от сервера. отключаемся от прокси")
+    proxyDisconnect()
+end
+
+registerHandler("onDisconnect", disconnect_handler)
+
+onLoad() -- загрузка скрипта
+onUnload() -- выгрузка скрипта
+onUpdate() -- вызывается каждые N ms, указывается в конфиге
+onRequestConnect() -- запрос на подключение к серверу *
+onConnect() -- коннект к серверу
+onDisconnect() -- дисконнект от сервера
+onProxyConnect() -- подключение к прокси *
+onProxyDisconnect() -- отключение от прокси
+onProxyError() -- ошибка подключения к прокси *
+onCoordStart() -- старт курда
+onCoordStop() -- остановка курда
+onInput(string text) -- весь ввод
+onRunCommand(string cmd, string params) -- ввод клиентской команды
+onPrintLog(string text) -- вывод в лог *
+onSendPacket(id, bs) -- отправка пакета *
+onReceivePacket(id, bs) -- получение пакета *
+onSendRPC(id, bs) -- отправка RPC *
+onReceiveRPC(id, bs) -- получение RPC *
+
+* отменить действие можно с помощью return false
+onProxyConnect/onProxyError - return false скрывает сообщение в логе

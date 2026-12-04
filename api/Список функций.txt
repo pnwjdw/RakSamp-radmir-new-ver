@@ -1,0 +1,212 @@
+print(...) -- вывести сообщение
+sleep(int ms) -- задержка ( блокирует всю программу )
+exit() -- выйти из программы ( с отключением от сервера и выгрузкой скриптов )
+reloadScripts() -- перезагрузить все Lua скрипты
+input(string text) -- обработать ввод как из консоли ( команда Raksamp, чат или /серверная команда )
+setServerAddress(string address) -- установить адрес сервера
+setServerPassword(string password) -- установить пароль сервера
+setCommandPrefix(string prefix) -- установить префикс команд Raksamp ( один символ, кроме / )
+setCommandLineArgs(string args) -- задать аргументы командной строки
+setBotNick(string nick) -- установить ник боту
+setBotClass(int id) -- установить класс боту
+setBotPosition(float x, float y, float z) -- установить позицию боту
+setBotQuaternion(float w, float x, float y, float z) -- установить кватернион боту
+setBotRotation(float angle) -- установить угол поворота боту ( пешком и в авто )
+setBotHealth(float health) -- установить хп боту
+setBotArmor(float armor) -- установить броню боту
+setBotCameraFOV(float fov) -- установить fov камеры ( 0 - 180, по умолчанию 70 )
+setBotCameraDistance(float dist) -- установить дистанцию камеры ( по умолчанию 3.5 - среднее положение камеры onfoot. 2.25 - близко, 4.9 - далеко )
+setBotAspectRatio(string|float|int ratio) -- установить соотношение сторон экрана для aim sync: "16:9", 1.7778 или байт пакета 198
+setNetworkAdapter(string ip) -- установить сетевой адаптер
+setGPCIPath(string path) -- установить фейк путь к GTA San Andreas User Files для генерации GPCI
+setWindowTitle(string title) -- установить заголовок окну программы
+lockWindowTitle(bool lock) -- заблокировать изменение заголовка окна программой
+setWindowText(string text) -- установить текст в строке состояния над чатом ( GUI )
+lockWindowText(bool lock) -- заблокировать изменение строки состояния
+flashWindow() -- моргнуть окном
+showWindow() -- развернуть окно
+setRate(int rate, int value) -- установить рейты ( 0-8 ) **
+reconnect(int ms) -- переподключиться к серверу, вызов без параметров установит стандартную задержку
+spawn() -- заспавниться
+updateSync() -- вызвать цикл обновления синхронизации ( отправка пакета не гарантируется )
+forceBotSync() -- принудительно отправить синхру
+resetConnectTimeout() -- сбросить текущий таймер переподключения
+setBotVehicle(int id, int seat) -- установить авто боту. id 0 - нет авто, seat 0 - водительское
+coordStart(float x, float y, float z, int delay, float step, bool off_at_spawn) -- включить курд
+coordStop() -- выключить курд
+setLogPath(string path) -- установить файл лога
+setLogState(bool state) -- включить/выключить лог
+setAutoPick(bool state) -- включить/выключить автовзятие пикапов
+proxyConnect(string address, [string username, string password]) -- подключиться к прокси, 1 или 3 аргумента
+proxyDisconnect() -- отключиться от прокси
+proxyReconnect() -- переподключиться к прокси
+proxySetConnectTimeout(int ms) -- установить таймаут подключения к прокси
+blockDirectConnect(bool state) -- запретить прямое подключение к серверу без прокси
+pingServer() -- отправить серверу query пинг, опкод 'p' ( https://sampwiki.blast.hk/wiki/Query_Mechanism )
+pingServerHTTP(int port = 80) -- пропинговать сервер по HTTP
+setBotMoney(int money) -- установить деньги боту
+registerHandler(string event, function handler) -- регистрирует обработчик события
+registerCommand(string name, function handler) -- зарегистрировать команду, handler получает строку аргументов
+renameCommand(string old_name, string new_name) -- переименовать команду
+unregisterCommand(string name) -- удалить команду
+destroyHandlers() -- удаляет все обработчики событий скрипта
+
+int id = getBotId() -- получить id бота
+string address = getServerAddress() -- получить адрес сервера ip:port
+string password = getServerPassword() -- получить установленный пароль сервера
+string name = getServerName() -- получить название сервера
+string nick = getBotNick() -- получить ник бота
+string prefix = getCommandPrefix() -- получить префикс команд Raksamp
+int score = getBotScore() -- получить очки ( лвл ) бота
+int class_id = getBotClass() -- получить класс бота
+int ping = getBotPing() -- получить пинг бота
+bool spawned = isBotSpawned() -- проверить, заспавнен ли бот
+int interior = getBotInterior() -- получить интерьер бота
+int skin = getBotSkin() -- получить скин бота
+float x, float y, float z = getBotPosition() -- получить позицию бота
+float w, float x, float y, float z = getBotQuaternion() -- получить кватернион бота
+float angle = getBotRotation() -- получить угол бота
+float health = getBotHealth() -- получить хп бота
+float armor = getBotArmor() -- получить броню бота
+float fov = getBotCameraFOV() -- получить fov камеры
+float dist = getBotCameraDistance() -- получить дистанцию камеры бота
+float ratio = getBotAspectRatio() -- получить соотношение экрана бота
+string ip = getNetworkAdapter() -- получить сетевой адаптер
+string path = getGPCIPath() -- получить путь для GPCI
+string path = getLogPath() -- получить путь к файлу лога
+string args = getCommandLineArgs() -- получить аргументы командной строки
+int value = getRate(int rate) -- получить значение рейта ( 0-8 )
+bool connected = isBotConnected() -- проверить, подключен ли бот к серверу
+int vehicle = getBotVehicle() -- получить авто бота. 0 - нет авто
+bool active = isCoordActive() -- проверить, включен ли курд
+string path = getPath([string additional]) -- получить корень программы
+bool connected = isProxyConnected() -- проверить, подключен ли к прокси
+string address = getProxyAddress() -- получить адрес прокси ( ip:port )
+int timeout = proxyGetConnectTimeout() -- получить таймаут подключения к прокси
+int build = getBuildVersion() -- получить номер сборки программы
+int money = getBotMoney() -- получить деньги бота
+int count = getPlayerCount(bool stream = false) -- получить количество игроков
+bool connected = isPlayerConnected(int id) -- проверить, подключен ли игрок
+int|nil id = getPlayerIdByNick(string nick) -- получить id игрока по нику, если не найден, вернет nil
+string|nil nick = getPlayerNickById(int id) -- получить ник игрока по id, если не найден, вернет nil
+bool exist = doesPlayerExist(int id) -- проверить, существует ли игрок
+bool exist = doesVehicleExist(int id) -- проверить, существует ли авто
+bool exist = doesPickupExist(int id) -- проверить, существует ли пикап
+bool exist = doesLabelExist(int id) -- проверить, существует ли 3d текст
+bool exist = doesTextdrawExist(int id) -- проверить, существует ли текстдрав
+table players = getAllPlayers() -- получить всех игроков
+table vehicles = getAllVehicles() -- получить все авто
+table pickups = getAllPickups() -- получить все пикапы
+table labels = getAllLabels() -- получить все 3d тексты
+table textdraws = getAllTextdraws() -- получить все текстдравы
+table player = getPlayer(int id) -- получить игрока, не вернет ничего, если не подключен
+table vehicle = getVehicle(int id) -- получить авто *
+table pickup = getPickup(int id) -- получить пикап *
+table label = getLabel(int id) -- получить 3d текст *
+table textdraw = getTextdraw(int id) -- получить текстдрав *
+* не вернет ничего, если не существует
+
+-- структуры пулов:
+getAllPlayers() = {
+    [id] = {
+        int score,
+        int ping,
+        string nick,
+        bool exist,
+        int skin,
+        int color,
+        int vehicle,
+        int seat,
+        table position
+    },
+    ...
+}
+
+getAllVehicles() = {
+    [id] = {
+        float health,
+        int model,
+        string name,
+        string number,
+        bool engine,
+        bool lights,
+        bool alarm,
+        bool locked,
+        int driver,
+        table passengers,
+        table quaternion,
+        table vec3 position
+    },
+    ...
+}
+
+getAllPickups() = {
+    [id] = {
+        int model,
+        int type,
+        table position
+    },
+    ...
+}
+
+getAllLabels() = {
+    [id] = {
+        float distance,
+        int color,
+        bool test_los,
+        int player_id,
+        int vehicle_id,
+        string text,
+        table position
+    },
+    ...
+}
+
+getAllTextdraws() = {
+    [id] = {
+        int model,
+        bool selectable,
+        string text,
+        float letter_width,
+        float letter_height,
+        int letter_color,
+        float line_width,
+        float line_height,
+        int box_color,
+        int shadow,
+        int outline,
+        int bg_color,
+        int style,
+        float zoom,
+        int color1,
+        int color2,
+        table flags = {
+            bool box,
+            bool left,
+            bool right,
+            bool center,
+            bool proportional
+        },
+        table rotation = {
+            float x,
+            float y,
+            float z
+        },
+        table position = {
+            float x,
+            float y
+        }
+    },
+    ...
+}
+
+** рейты:
+RATE_SLEEP
+RATE_CONNECT
+RATE_RECONNECT
+RATE_NETWORK
+RATE_LUA
+RATE_SPECTATE
+RATE_ONFOOT
+RATE_INCAR
+RATE_AIM

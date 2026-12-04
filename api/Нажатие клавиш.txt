@@ -1,0 +1,58 @@
+Кнопки отправляются в синхре игрока в поле keysData. У вас не получится сесть в авто только лишь с помощью нажатия F/G или прожать текстдрав через клик мыши, для этого есть отдельные функции!
+Список айди кнопок : https://sampwiki.blast.hk/wiki/Keys
+Клавиши: Y/N/H ( 1/2/3 соответственно ) отправляются в поле specialKey
+local sampev = require("samp.events")
+
+-- обычные клавиши ( alt, f, лкм, ... )
+function sendKey(id)
+    key = id
+    updateSync() -- принудительно отправляем пакет синхронизации с кнопками
+end
+
+-- Y, N, H
+function sendSpecialKey(id)
+    skey = id
+    updateSync()
+end
+
+function onRunCommand(cmd)
+    if cmd:find("^!key %d+$") then
+        sendKey(tonumber(cmd:match("%d+")))
+        return false
+    elseif cmd:find("^!skey %d+$") then
+        sendSpecialKey(tonumber(cmd:match("%d+")))
+        return false
+    end
+end
+
+function sampev.onSendPlayerSync(data)
+    if key then
+        data.keysData = key -- в исходящей синхронизации подставляем свою кнопку
+        key = nil -- чистим, чтобы клавиша не была зажата
+    end
+    if skey then
+        data.specialKey = skey -- ( Y, N, H )
+        skey = nil
+    end
+end
+
+-- то же самое, что и в функции выше, только еще и для авто
+function sampev.onSendVehicleSync(data)
+    if key then
+        data.keysData = key
+        key = nil
+    end
+    if skey then
+        data.specialKey = skey
+        skey = nil
+    end
+end
+
+-- помимо этого, keysData и specialKey есть в PassengerSyncData. А в SpectatorSyncData только keysData
+-- см. libs/samp/synchronization.lua
+
+sendKey(1024) -- отправить alt
+sendSpecialKey(1) -- отправить Y
+
+!key 1024
+!skey 1
